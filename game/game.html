@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#080d13">
+  <title>NEXORA // STREET OPS</title>
+  <style>/*__GAME_CSS__*/</style>
+</head>
+<body>
+<div id="gameShell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">N</span><div><b>NEXORA</b><small>STREET OPS <i>ALPHA</i></small></div></div>
+    <div class="top-mid"><span class="live-dot" id="liveDot"></span><span id="modeLabel">BOT ARENASI</span><span class="top-divider">/</span><span id="roomLabel">NEON YARD</span></div>
+    <div class="top-right"><div class="mini-stat"><small>ELİMİNASYON</small><b id="killCount">00</b></div><div class="mini-stat"><small>OYUNCU</small><b id="playerCount">01</b></div><div class="player-chip"><span class="player-avatar" id="playerInitial">P</span><b id="playerName">PILOT</b></div></div>
+  </header>
+  <main class="main-layout">
+    <section class="play-column">
+      <div class="game-frame">
+        <canvas id="gameCanvas" aria-label="NEXORA Street Ops oyun alanı"></canvas>
+        <div class="hud-left"><div class="health-card"><div class="hud-label">VITALS <b id="healthText">100</b></div><div class="bar"><span id="healthBar"></span></div><div class="hud-label armor-label">ARMOR <b id="armorText">50</b></div><div class="bar armor-bar"><span id="armorBar"></span></div></div><div class="weapon-card"><img id="weaponIcon" alt=""><div><small>AKTİF SİLAH</small><b id="weaponName">STRIKE-5</b><small id="weaponMode">OTOMATİK</small></div></div></div>
+        <div class="hud-right"><div class="radar-wrap"><div class="radar-title">TAKTİK RADAR <span>●</span></div><canvas id="miniMap" width="150" height="150"></canvas></div><div class="ammo-card"><div><small>MÜHİMMAT</small><b><span id="ammoNow">30</span><i>/</i><span id="ammoReserve">150</span></b></div><div class="reload-hint" id="reloadHint">R  ·  ŞARJÖR</div></div></div>
+        <div class="center-message" id="centerMessage"><b>STREET OPS</b><span>ARENA HAZIRLANIYOR...</span></div>
+        <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+        <div class="toast" id="toast"></div>
+        <div class="mobile-controls" id="mobileControls">
+          <div class="touch-stick" id="movePad"><span class="stick-label">HAREKET</span><i class="stick-knob" id="moveKnob"></i></div>
+          <div class="touch-actions"><button id="vehicleBtn" class="touch-action">E<br><small>ARAÇ</small></button><button id="fireBtn" class="touch-fire">ATEŞ</button><button id="reloadBtn" class="touch-action">R<br><small>DOLDUR</small></button></div>
+          <div class="touch-stick aim-stick" id="aimPad"><span class="stick-label">NİŞAN</span><i class="stick-knob" id="aimKnob"></i></div>
+        </div>
+        <div class="frame-footer"><span><i class="keycap">W A S D</i> HAREKET / SÜRÜŞ</span><span><i class="keycap">SOL TIK</i> ATEŞ</span><span><i class="keycap">E</i> ARACA GİR / ÇIK</span><span><i class="keycap">SHIFT</i> NİTRO</span></div>
+      </div>
+      <div class="bottom-strip"><span><b class="status-led"></b> FİZİK MOTORU AKTİF</span><span id="networkText">YEREL BOT OTURUMU</span><span>BUILD 0.9.4 // TEST ARENA</span></div>
+    </section>
+    <aside class="side-panel">
+      <section class="roster-section"><div class="section-head"><span>ARENA OYUNCULARI</span><b id="rosterCount">01 / 12</b></div><div id="roster" class="roster"><div class="roster-player"><span class="roster-dot"></span><b id="rosterSelf">PILOT</b><small>ÇEVRİM İÇİ</small></div></div><div class="room-note" id="roomNote">Botlar devriyede. Hazır olduğunda çatışmaya gir.</div></section>
+      <section class="chat-section"><div class="section-head"><span>CANLI SOHBET</span><b><i class="chat-live"></i> LIVE</b></div><div class="chat-log" id="chatLog"><div class="chat-line system-line"><b>SİSTEM</b><span> NEXORA ağına hoş geldin. /help komutlarını görebilirsin.</span></div></div><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="240" autocomplete="off" placeholder="Mesaj yaz..." aria-label="Sohbet mesajı"><button type="submit" aria-label="Gönder">➤</button></form><div class="chat-foot">ENTER GÖNDERİR <span>MESAJ SINIRI 240</span></div></section>
+      <section class="loadout-section"><div class="section-head"><span>SAHA EKİPMANI</span><b>LOADOUT</b></div><div class="loadout-row"><span>ARAÇ</span><b id="carLabel">SPECTRE X</b></div><div class="loadout-row"><span>SİLAH</span><b id="loadoutWeapon">STRIKE-5</b></div><div class="loadout-row"><span>MOD</span><b id="loadoutMode">BOT ARENASI</b></div><div class="quick-hints"><span><kbd>1-5</kbd> SİLAH DEĞİŞTİR</span><span><kbd>R</kbd> ŞARJÖR DOLDUR</span><span><kbd>ESC</kbd> ODAK KAPAT</span></div></section>
+    </aside>
+  </main>
+  <footer class="footnote"><span>© NEXORA STREET OPS</span><span>OYUN İÇİ VARLIKLAR ÖZGÜN TASARIMDIR · ÇEVRİM İÇİ MOD İNTERNET BAĞLANTISI GEREKTİRİR</span><span id="fpsLabel">60 FPS TARGET</span></footer>
+</div>
+<script>window.NEXORA_CONFIG = /*__GAME_CONFIG__*/;</script>
+<script>/*__GAME_JS__*/</script>
+</body>
+</html>
